@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TradeSim — Trading Practice Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">TS</span>
+    <div>
+      <h1>TradeSim</h1>
+      <p>Trading Practice Simulator · Paper Trading</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="clock" id="marketClock" aria-label="Market time">--:--:--</div>
+    <button class="btn btn-ghost" id="resetBtn" type="button">Reset Account</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Chart + price section -->
+  <section class="panel chart-panel" aria-labelledby="chartTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="chartTitle">SIM/USD <span class="tag">Demo Stock</span></h2>
+        <p class="price-line">
+          <span class="price" id="lastPrice">--</span>
+          <span class="change" id="priceChange">--</span>
+        </p>
+      </div>
+      <div class="ohlc" aria-label="Last candle">
+        <span>O <b id="oVal">-</b></span>
+        <span>H <b id="hVal">-</b></span>
+        <span>L <b id="lVal">-</b></span>
+        <span>C <b id="cVal">-</b></span>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chart" width="900" height="380" aria-label="Candlestick chart of simulated price"></canvas>
+      <p class="chart-empty" id="chartEmpty">Loading market…</p>
+    </div>
+  </section>
+
+  <!-- Trade panel -->
+  <section class="panel trade-panel" aria-labelledby="tradeTitle">
+    <h2 id="tradeTitle">Place Order</h2>
+    <form id="orderForm" novalidate>
+      <div class="field">
+        <label for="qty">Quantity (shares)</label>
+        <input type="number" id="qty" min="1" step="1" value="10" inputmode="numeric" />
+        <p class="field-error" id="qtyError" hidden>Enter a valid quantity (at least 1).</p>
+      </div>
+      <div class="field">
+        <label for="orderType">Order type</label>
+        <select id="orderType">
+          <option value="market">Market (current price)</option>
+          <option value="limit">Limit (your price)</option>
+        </select>
+      </div>
+      <div class="field" id="limitField" hidden>
+        <label for="limitPrice">Limit price</label>
+        <input type="number" id="limitPrice" min="0.01" step="0.01" inputmode="decimal" />
+        <p class="field-error" id="limitError" hidden>Enter a valid limit price.</p>
+      </div>
+      <p class="est">Estimated cost: <b id="estCost">--</b></p>
+      <div class="trade-actions">
+        <button type="button" class="btn btn-buy" id="buyBtn">Buy</button>
+        <button type="button" class="btn btn-sell" id="sellBtn">Sell</button>
+      </div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+
+    <div class="position-card">
+      <h3>Your Position</h3>
+      <dl>
+        <div><dt>Shares held</dt><dd id="posQty">0</dd></div>
+        <div><dt>Avg. price</dt><dd id="posAvg">--</dd></div>
+        <div><dt>Unrealized P&amp;L</dt><dd id="posPnl">--</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="panel portfolio-panel" aria-labelledby="portTitle">
+    <h2 id="portTitle">Portfolio</h2>
+    <div class="kpis">
+      <div class="kpi"><span>Cash</span><b id="kpiCash">--</b></div>
+      <div class="kpi"><span>Holdings value</span><b id="kpiHold">--</b></div>
+      <div class="kpi"><span>Total equity</span><b id="kpiEquity">--</b></div>
+      <div class="kpi"><span>Total P&amp;L</span><b id="kpiPnl">--</b></div>
+    </div>
+    <div class="equity-wrap">
+      <canvas id="equityChart" width="600" height="140" aria-label="Equity curve"></canvas>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="panel history-panel" aria-labelledby="histTitle">
+    <h2 id="histTitle">Trade History</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Side</th><th>Qty</th><th>Price</th><th>Total</th><th>Realized P&amp;L</th></tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr class="empty-row"><td colspan="6">No trades yet. Buy karein aur practice shuru karein!</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Ye ek practice (paper trading) simulator hai — real paisa nahi lagta. Demo data sirf is browser mein localStorage mein save hota hai.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/market.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
